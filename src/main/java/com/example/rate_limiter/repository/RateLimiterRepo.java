@@ -17,7 +17,7 @@ public interface RateLimiterRepo extends JpaRepository<RateLimiter, String> {
     @Query("SELECT b FROM RateLimiter b WHERE b.bucketKey = :bucketKey")
     Optional<RateLimiter> findByIdForUpdate(@Param("bucketKey") String bucketKey);
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
+   // @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query(value = "SELECT * FROM ratelimiter WHERE bucketkey = :bucketKey FOR UPDATE", nativeQuery = true)
     Optional<RateLimiter> findByBucketKeyForUpdate(@Param("bucketKey") String bucketKey);
 }
