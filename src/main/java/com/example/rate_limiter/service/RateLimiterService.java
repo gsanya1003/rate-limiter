@@ -129,7 +129,7 @@ public class RateLimiterService {
             throw new IllegalArgumentException("bucketKey must not be null or blank");
         }
 
-        RateLimiter bucket = rateLimiterRepo.findByIdForUpdate(bucketKey)
+        RateLimiter bucket = rateLimiterRepo.findByBucketKeyForUpdate(bucketKey)
                 .orElseGet(() -> new RateLimiter(bucketKey, capacity, now));
 
         double beforeTokens = bucket.getToken();
