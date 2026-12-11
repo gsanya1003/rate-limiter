@@ -1,4 +1,4 @@
-package com.example.rate_limiter.controller;
+/*package com.example.rate_limiter.controller;
 
 import ch.qos.logback.core.subst.Token;
 import com.example.rate_limiter.service.RateLimiterService;
@@ -39,7 +39,53 @@ public class PingController {
                 "status", "ok",
                 "message", "Request allowed"
         ));
+    }*/
+
+package com.example.rate_limiter.controller;
+
+import com.example.rate_limiter.config.BearerTokenFilter;
+import com.example.rate_limiter.service.RedisRateLimiterService;
+import jakarta.servlet.http.HttpServletRequest;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/pingv1/tokens")
+public class PingController {
+
+    private final RedisRateLimiterService rateLimiterService;
+
+    public PingController(RedisRateLimiterService rateLimiterService) {
+        this.rateLimiterService = rateLimiterService;
+    }
+
+    @GetMapping("/")
+    public ResponseEntity ping(HttpServletRequest request) {
+        String userId = (String) request.getAttribute(BearerTokenFilter.USER_ID_ATTR);
+        if (userId == null || userId.isBlank()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "Missing authenticated user"));
+        }
+
+        boolean allowed = rateLimiterService.allowRequest(userId);
+        if (!allowed) {
+            return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                    .body(Map.of(
+                            "status", "rate_limited",
+                            "message", "Too many requests"
+                    ));
+        }
+
+        return ResponseEntity.ok(Map.of(
+                "status", "ok",
+                "userId", userId
+        ));
     }
 }
+
 
 

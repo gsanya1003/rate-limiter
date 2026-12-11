@@ -1,4 +1,4 @@
-package com.example.rate_limiter.repository;
+/*package com.example.rate_limiter.repository;
 
 import com.example.rate_limiter.entity.RateLimiter;
 import jakarta.persistence.LockModeType;
@@ -20,4 +20,4 @@ public interface RateLimiterRepo extends JpaRepository<RateLimiter, String> {
    // @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query(value = "SELECT * FROM ratelimiter WHERE bucketkey = :bucketKey FOR UPDATE", nativeQuery = true)
     Optional<RateLimiter> findByBucketKeyForUpdate(@Param("bucketKey") String bucketKey);
-}
+}*/

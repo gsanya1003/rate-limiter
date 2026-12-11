@@ -1,4 +1,4 @@
-package com.example.rate_limiter.entity;
+/*package com.example.rate_limiter.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -67,4 +67,4 @@ public class RateLimiter {
     @Column(name="refilmillisec")
     private Instant refilmillisec;
 
-}
+}*/

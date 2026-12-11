@@ -1,4 +1,4 @@
-package com.example.rate_limiter.service;
+/*package com.example.rate_limiter.service;
 
 import com.example.rate_limiter.entity.User;
 import com.example.rate_limiter.repository.UserRepository;
@@ -59,4 +59,4 @@ public class UserService {
             return Optional.empty();
         }
     }
-}
+}*/

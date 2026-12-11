@@ -76,7 +76,7 @@ public class RateLimiterService {
 
       }*/
 
-package com.example.rate_limiter.service;
+/*package com.example.rate_limiter.service;
 
 import com.example.rate_limiter.entity.RateLimiter;
 import com.example.rate_limiter.repository.RateLimiterRepo;
@@ -186,6 +186,4 @@ public class RateLimiterService {
             bucket.setToken(updatedTokens);
             bucket.setRefilmillisec(now);
             rateLimiterRepo.save(bucket);
-        }
-    }
-}
+        }*/

@@ -1,4 +1,4 @@
-package com.example.rate_limiter.entity;
+/*package com.example.rate_limiter.entity;
 
 import com.fasterxml.jackson.annotation.JsonIdentityInfo;
 import jakarta.persistence.Column;
@@ -80,4 +80,4 @@ public class User {
     public void setCreated_at(Instant created_at) {
         this.created_at = created_at;
     }
-}
+}*/
